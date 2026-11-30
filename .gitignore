@@ -1,0 +1,39 @@
+# Data (jangan commit data mentah / parquet — besar!)
+data/raw/*.csv
+data/raw/*.zip
+data/parquet/
+data/fact_table/
+data/fact_table_model/
+data/aggregated/
+data/train/
+data/test/
+
+# Model artifacts
+models/*.model/
+models/*/
+!models/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+venv/
+.venv/
+*.egg-info/
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
