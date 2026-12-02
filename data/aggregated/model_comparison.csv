@@ -1,0 +1,4 @@
+model,threshold,precision,recall,f1,accuracy,pr_auc,auc_roc,tp,fp,tn,fn
+Logistic Regression Baseline,0.12,0.0711,0.2095,0.1062,0.8768,0.069,0.7103,141,1841,16750,532
+Random Forest,0.12,0.1007,0.0431,0.0604,0.9531,0.0497,0.5529,29,259,18332,644
+Logistic Regression Tuned,0.11,0.0562,0.156,0.0827,0.879,0.065,0.6997,105,1762,16829,568
