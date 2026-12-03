@@ -4,7 +4,7 @@
 **Penulis:** Syak  
 **Reviewer:** Shalwa dan Muni  
 **Tanggal:** 2 Desember 2026  
-**Status:** Draft – menunggu pemeriksaan metodologis dan visualisasi confusion matrix
+**Status:** Final — hasil eksperimen, evaluasi, dan keterbatasan metodologis telah didokumentasikan. Model belum direkomendasikan untuk deployment operasional.
 
 ---
 

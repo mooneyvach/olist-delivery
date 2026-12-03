@@ -4,7 +4,7 @@
 **Penulis:** Syak  
 **Reviewer:** Shalwa dan Muni  
 **Tanggal:** 1 Desember 2026  
-**Status:** Draft — menunggu verifikasi struktur `fact_table` dan hasil eksplorasi data
+**Status:** Final — rancangan disesuaikan dengan implementasi dan hasil eksperimen aktual.
 
 ---
 
@@ -112,14 +112,17 @@ Kolom target yang digunakan adalah:
 
 Data akan dipisahkan berdasarkan urutan waktu pembelian (`purchase_date`) untuk meniru kondisi penggunaan model: model dilatih menggunakan pesanan yang lebih lama, kemudian diuji pada pesanan dari periode yang lebih baru.
 
-Rencana pembagian:
+Tabel berikut menunjukkan pembagian aktual dataset pemodelan:
 
-| Split | Urutan waktu | Proporsi rencana | Rentang tanggal | Jumlah baris |
+| Split | Urutan waktu | Proporsi aktual | Rentang tanggal | Jumlah baris |
 |---|---|---:|---|---:|
-| Training | 80% data paling awal | 80% | [diisi setelah data tersedia] | [diisi setelah data tersedia] |
-| Testing | 20% data paling akhir | 20% | [diisi setelah data tersedia] | [diisi setelah data tersedia] |
+| Training | 80% data paling awal | 80% | 2016-09-15 s.d. 2018-05-26 | 77.198 |
+| Testing | 20% data paling akhir | 20% | 2018-05-27 s.d. 2018-08-29 | 19.264 |
 
-Batas tanggal dan jumlah baris aktual akan ditentukan setelah `fact_table_model` selesai dibuat. Pengurutan perlu dibuat konsisten menggunakan `purchase_date` dan penentu urutan tambahan seperti `order_id` apabila terdapat banyak pesanan pada tanggal yang sama.
+Pembagian dilakukan berdasarkan purchase_date secara kronologis.
+Seluruh pesanan pada tanggal yang sama ditempatkan dalam kelompok
+yang sama agar tidak terjadi pemisahan tanggal antara training
+dan testing.
 
 ### 3.2 Justifikasi Time-Based Split
 
