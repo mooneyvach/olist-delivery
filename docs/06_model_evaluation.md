@@ -110,7 +110,11 @@ Interpretasi:
 - **FP (1.762):** 1.762 pesanan yang sebenarnya on-time diprediksi late, sehingga berpotensi menghasilkan peringatan yang tidak diperlukan.
 - **TN (16.829):** 16.829 pesanan on-time berhasil diprediksi on-time.
 
-**Visualisasi confusion matrix:** heatmap dapat ditambahkan sebagai lampiran setelah dibuat dari nilai TN, FP, FN, dan TP di atas. Visualisasi belum dihasilkan oleh script evaluasi saat ini.
+**Visualisasi Confusion Matrix:**
+
+![Confusion Matrix Logistic Regression Tuned](confusion_matrix.svg)
+
+*Gambar 2.1. Confusion Matrix Logistic Regression Tuned pada final test dengan threshold 0,11.*
 
 ### 2.4 Analisis Metrik per Kelas – Logistic Regression Tuned
 

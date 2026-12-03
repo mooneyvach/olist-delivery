@@ -46,5 +46,34 @@
 - Alasan: keterlambatan pengiriman melewati estimasi merusak ekspektasi dan pengalaman pelanggan secara langsung.
 - Uji: bandingkan rata-rata `review_score` pesanan *on-time* (`is_late = 0`) vs *late* (`is_late = 1`).
 
-## 3. Hasil Uji Hipotesis (diisi A3)
-[placeholder]
+## 3. Hasil Uji Hipotesis
+
+### H1: State luar São Paulo memiliki lateness rate ≥2x SP
+
+- Lateness rate SP: **4,49%**.
+- Rata-rata lateness rate 26 state di luar SP: **9,22%**.
+- Rasio: 9,22% / 4,49% = **2,05x**.
+- **Hasil: TERIMA** — rata-rata lateness rate per state di luar São Paulo mencapai sekitar 2,05 kali lateness rate São Paulo.
+
+Catatan: Perhitungan menggunakan rata-rata aritmetika dari lateness rate masing-masing state. Apabila dihitung berdasarkan volume pesanan (rata-rata berbobot), lateness rate di luar SP adalah 8,40% atau sekitar 1,87 kali SP.
+
+### H2: Kategori furniture/oversized memiliki lateness rate lebih tinggi
+
+- Lateness rate `furniture_decor`: **7,18%**.
+- Lateness rate `office_furniture`: **7,98%**.
+- Rata-rata lateness rate keseluruhan: **6,76%**.
+- Lateness rate gabungan kedua kategori (berdasarkan jumlah pesanan): **7,31%**.
+- **Hasil: TERIMA** — kedua kategori target memiliki lateness rate lebih tinggi daripada rata-rata keseluruhan. Temuan ini menunjukkan bahwa kategori furniture memiliki risiko keterlambatan yang relatif lebih tinggi dalam dataset.
+
+### H3: Paket terlambat memiliki review score ≥1.0 poin lebih rendah
+
+- Rata-rata review pesanan on-time: **4,29**.
+- Rata-rata review pesanan late: **2,27**.
+- Selisih: 4,29 - 2,27 = **2,02 poin**.
+- **Hasil: TERIMA** — pesanan yang mengalami keterlambatan memiliki rata-rata review score 2,02 poin lebih rendah daripada pesanan tepat waktu.
+
+Catatan: Analisis review menggunakan inner join antara fact table dan tabel reviews, sehingga hanya pesanan yang memiliki review yang dihitung.
+
+### Kesimpulan Pengujian Hipotesis
+
+Berdasarkan analisis deskriptif terhadap data Olist, ketiga hipotesis memperoleh hasil TERIMA. Wilayah di luar São Paulo menunjukkan rata-rata lateness rate lebih tinggi, kategori furniture memiliki lateness rate di atas rata-rata keseluruhan, dan pesanan terlambat memiliki review score yang lebih rendah. Temuan tersebut dapat menjadi dasar rekomendasi perbaikan logistik dan pemantauan pesanan berisiko.

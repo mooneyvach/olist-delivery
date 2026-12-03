@@ -137,8 +137,16 @@ Distribusi label perlu diperiksa setelah data pemodelan terbentuk karena kelas t
 
 | Split | Total data | Late (1) | On-time (0) | Late (%) |
 |---|---:|---:|---:|---:|
-| Training | [isi] | [isi] | [isi] | [isi] |
-| Testing | [isi] | [isi] | [isi] | [isi] |
+| Training | 77.198 | 5.848 | 71.350 | 7,58% |
+| Testing | 19.264 | 673 | 18.591 | 3,49% |
+
+Berdasarkan distribusi tersebut, kelas late merupakan kelas
+minoritas pada kedua split. Proporsi keterlambatan pada data
+training sebesar 7,58%, sedangkan pada data testing sebesar
+3,49%. Perbedaan proporsi ini menunjukkan adanya perubahan
+distribusi label antarperiode, sehingga hasil evaluasi pada
+testing perlu diinterpretasikan dengan mempertimbangkan
+karakteristik data yang lebih baru.
 
 Hasil distribusi kelas akan digunakan untuk menentukan strategi evaluasi dan menilai apakah diperlukan penyesuaian bobot kelas atau threshold. Keputusan tersebut dibuat berdasarkan hasil pemeriksaan data, bukan asumsi awal.
 
