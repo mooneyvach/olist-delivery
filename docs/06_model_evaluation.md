@@ -252,6 +252,62 @@ Nilai CV PR-AUC untuk masing-masing kandidat `regParam` tidak tercantum pada out
 
 **Status:** Dijalankan.
 
+### 5.4 Iterasi 4 – Logistic Regression dengan Class Weighting
+
+**Tujuan:**
+
+Eksperimen ini dilakukan untuk meningkatkan kemampuan Logistic Regression dalam mendeteksi pesanan terlambat (*late*) dengan memberikan bobot yang lebih besar pada kelas minoritas.
+
+**Konfigurasi:**
+
+- Algoritma: `LogisticRegression`.
+- `featuresCol="features"`.
+- `labelCol="label"`.
+- `weightCol="weight"`.
+- `maxIter=20`.
+- Class weight dihitung berdasarkan distribusi kelas pada data training menggunakan pendekatan balanced class weighting.
+- Model dilatih menggunakan seluruh data `data/train/` sebanyak 77.198 baris.
+- Evaluasi dilakukan menggunakan `data/test/` sebanyak 19.264 baris.
+- Threshold yang digunakan: **0,50** (threshold default Logistic Regression).
+
+**Hasil final test:**
+
+| Parameter | Nilai |
+|---|---:|
+| Total data test | 19.264 |
+| True Positive (TP) | 566 |
+| False Positive (FP) | 10.192 |
+| True Negative (TN) | 8.399 |
+| False Negative (FN) | 107 |
+| Precision | 0,0526 |
+| Recall | 0,8410 |
+| F1-Score | 0,0990 |
+| Accuracy | 0,4654 |
+
+PR-AUC dan ROC-AUC belum dihitung dalam script evaluasi Iterasi 4, sehingga tidak dicantumkan pada tabel ini.
+
+**Analisis hasil:**
+
+Penerapan class weighting meningkatkan Recall menjadi 84,10%. Model berhasil mendeteksi 566 dari 673 pesanan yang benar-benar terlambat, sehingga jumlah pesanan terlambat yang tidak terdeteksi (False Negative) berkurang menjadi 107.
+
+Namun, peningkatan Recall diikuti oleh kenaikan False Positive menjadi 10.192 pesanan. Precision hanya sebesar 5,26%, yang berarti sebagian besar pesanan yang diprediksi terlambat sebenarnya merupakan pesanan tepat waktu.
+
+F1-Score yang diperoleh sebesar 0,0990, lebih rendah dibandingkan Logistic Regression Baseline yang menghasilkan F1-Score 0,1062. Accuracy juga turun menjadi 0,4654.
+
+**Kesimpulan:**
+
+Class weighting meningkatkan sensitivitas model dalam mendeteksi kelas late, tetapi menghasilkan terlalu banyak prediksi keterlambatan yang keliru. Dengan demikian, eksperimen ini menunjukkan bahwa pembobotan kelas dapat mengubah kecenderungan prediksi model terhadap kelas minoritas, tetapi belum menghasilkan keseimbangan Precision dan Recall yang lebih baik.
+
+**Catatan metodologis:**
+
+Hasil Iterasi 4 belum dapat dibandingkan secara sepenuhnya setara dengan eksperimen sebelumnya. Model weighted dilatih menggunakan seluruh 77.198 baris data training dan menggunakan threshold default 0,50. Sementara itu, evaluasi baseline menggunakan sub-training sebanyak 61.704 baris dan threshold yang dipilih melalui validation.
+
+Oleh karena itu, perbedaan performa tidak dapat diatribusikan hanya kepada penerapan class weighting. Eksperimen lanjutan perlu menyamakan jumlah data training, prosedur validation, dan metode pemilihan threshold.
+
+**Artefak model:** `models/lr_weighted/`.
+
+**Status:** Dijalankan dan berhasil diuji melalui simulasi prediksi pada dashboard.
+
 ---
 
 ## 6. Perbandingan Capaian dan Model Terpilih
@@ -286,17 +342,46 @@ Oleh karena itu, kesimpulan yang tepat adalah:
 5. **Diagnosis overfitting:** F1 pada sub-training belum dihitung pada output eksperimen ini. Oleh sebab itu, gap Train–Test F1 belum dapat dinilai dengan kriteria pada panduan.
 6. **Keterbatasan fitur:** Model hanya menggunakan informasi pra-handover yang tersedia pada fact table. Penambahan fitur historis seller atau karakteristik rute dapat dipertimbangkan jika data dan waktu memungkinkan.
 
+### 6.4 Perbandingan Tambahan: Logistic Regression Class Weighting
+
+Hasil Iterasi 4 memberikan gambaran tambahan mengenai pengaruh class weighting terhadap kemampuan model mendeteksi kelas late.
+
+| Model | Threshold | Precision | Recall | F1-Score | Accuracy |
+|---|---:|---:|---:|---:|---:|
+| Logistic Regression Baseline | 0,12 | 0,0711 | 0,2095 | 0,1062 | 0,8768 |
+| Logistic Regression Tuned | 0,11 | 0,0562 | 0,1560 | 0,0827 | 0,8790 |
+| Logistic Regression Weighted | 0,50 | 0,0526 | 0,8410 | 0,0990 | 0,4654 |
+
+**Interpretasi:**
+
+- Class Weighting menghasilkan Recall tertinggi, yaitu 0,8410, dibandingkan Baseline dan Tuned Logistic Regression.
+- Precision turun menjadi 0,0526 karena jumlah False Positive meningkat.
+- F1-Score Weighted sebesar 0,0990 masih lebih rendah daripada Baseline sebesar 0,1062.
+- Accuracy Weighted sebesar 0,4654 menunjukkan bahwa peningkatan Recall tidak disertai peningkatan ketepatan klasifikasi secara keseluruhan.
+
+**Catatan perbandingan:** Tabel ini merupakan perbandingan deskriptif, bukan eksperimen terkontrol. Iterasi 4 menggunakan seluruh data training sebanyak 77.198 baris dan threshold default 0,50, sedangkan Baseline dan Tuned menggunakan sub-training serta threshold hasil validation. Oleh karena itu, hasil ini belum cukup untuk menyimpulkan bahwa perubahan metrik sepenuhnya disebabkan oleh class weighting.
+
 ---
+
 
 ## 7. Kesimpulan
 
-Eksperimen membandingkan Logistic Regression Baseline, Logistic Regression Tuned, dan Random Forest menggunakan data Olist yang dibagi secara kronologis. Threshold masing-masing model dipilih menggunakan validation, sedangkan final test digunakan untuk evaluasi akhir.
+Eksperimen dilakukan untuk membandingkan kemampuan beberapa konfigurasi model dalam memprediksi keterlambatan pengiriman pada dataset Olist. Model yang diuji meliputi Logistic Regression Baseline, Logistic Regression Tuned, Random Forest, serta Logistic Regression dengan Class Weighting.
 
-Berdasarkan validation, Random Forest memiliki F1 tertinggi sebesar 0,2012. Akan tetapi, pada final test model ini hanya memperoleh F1 0,0431. Logistic Regression Baseline menghasilkan F1 final test tertinggi sebesar 0,1062, Recall 0,2095, PR-AUC 0,0690, dan ROC-AUC 0,7103. Hasil tersebut menunjukkan bahwa Logistic Regression Baseline lebih baik dalam eksperimen final test ini, tetapi performanya masih terbatas dalam mendeteksi pesanan terlambat.
+Berdasarkan hasil evaluasi final test:
 
-Dengan demikian, model belum dapat dinyatakan siap untuk implementasi operasional. Hasil eksperimen dapat digunakan sebagai dasar analisis, perbandingan model, dan rekomendasi pengembangan lanjutan. Kesimpulan ini juga mempertimbangkan perbedaan late rate antarperiode serta catatan metodologis pada proses preprocessing dan cross-validation.
+1. **Logistic Regression Baseline** menghasilkan F1-Score sebesar 0,1062, Recall 0,2095, Precision 0,0711, PR-AUC 0,0690, dan ROC-AUC 0,7103. Model ini memperoleh F1-Score tertinggi pada final test di antara hasil eksperimen yang tersedia.
+2. **Logistic Regression Tuned** menghasilkan F1-Score sebesar 0,0827. Tuning regularisasi belum memberikan peningkatan performa dibandingkan baseline.
+3. **Random Forest** memperoleh F1-Score sebesar 0,0431 dan Recall 0,0282. Walaupun memiliki Precision 0,0913, kemampuannya mendeteksi pesanan terlambat masih sangat terbatas.
+4. **Logistic Regression Class Weighting** menghasilkan Recall tertinggi sebesar 0,8410. Model berhasil mendeteksi 566 dari 673 pesanan terlambat, tetapi Precision hanya sebesar 0,0526 dan F1-Score sebesar 0,0990. Peningkatan Recall disertai kenaikan False Positive menjadi 10.192 pesanan.
 
----
+Hasil Iterasi 4 menunjukkan bahwa class weighting dapat meningkatkan sensitivitas model terhadap kelas minoritas. Namun, peningkatan tersebut belum menghasilkan keseimbangan Precision dan Recall yang lebih baik. Model masih menghasilkan banyak prediksi keterlambatan yang keliru.
+
+Perlu diperhatikan bahwa perbandingan Iterasi 4 dengan eksperimen sebelumnya belum sepenuhnya setara. Model weighted dilatih menggunakan seluruh 77.198 baris data training dan threshold default 0,50, sedangkan evaluasi baseline dan tuned menggunakan sub-training sebanyak 61.704 baris dengan threshold yang dipilih melalui validation. Oleh karena itu, perbedaan performa tidak dapat diatribusikan hanya kepada penerapan class weighting.
+
+Berdasarkan keseluruhan eksperimen, belum ada model yang dapat dinyatakan siap digunakan untuk kebutuhan operasional. Logistic Regression Baseline memiliki F1-Score tertinggi pada final test dalam eksperimen yang tersedia, sedangkan Logistic Regression Class Weighting memiliki Recall tertinggi. Keduanya menunjukkan karakteristik performa yang berbeda dan masih memiliki keterbatasan dalam mendeteksi keterlambatan secara akurat.
+
+Dengan demikian, hasil eksperimen ini dapat digunakan sebagai dasar analisis dan pengembangan model selanjutnya. Perbaikan yang dapat dilakukan mencakup penyamaan prosedur eksperimen, validasi berbasis waktu, penyesuaian threshold berdasarkan validation, evaluasi trade-off Precision dan Recall, serta penambahan fitur historis seller dan karakteristik rute apabila data tersedia.
 
 ## Lampiran Hasil Eksperimen
 

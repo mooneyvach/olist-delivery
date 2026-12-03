@@ -1,0 +1,56 @@
+{
+    "top_categories": [
+        "bed_bath_table",
+        "health_beauty",
+        "sports_leisure",
+        "computers_accessories",
+        "furniture_decor",
+        "housewares",
+        "watches_gifts",
+        "telephony",
+        "toys",
+        "cool_stuff",
+        "garden_tools",
+        "auto",
+        "perfumery",
+        "baby",
+        "electronics",
+        "stationery",
+        "fashion_bags_accessories",
+        "pet_shop",
+        "office_furniture",
+        "consoles_games"
+    ],
+    "categorical_columns": [
+        "customer_state",
+        "dominant_seller_state",
+        "category_group"
+    ],
+    "numerical_columns": [
+        "estimated_days",
+        "total_items",
+        "total_price",
+        "total_freight",
+        "avg_weight_g",
+        "distinct_categories",
+        "distinct_sellers",
+        "purchase_dow",
+        "purchase_hour",
+        "purchase_month"
+    ],
+    "feature_columns": [
+        "estimated_days",
+        "total_items",
+        "total_price",
+        "total_freight",
+        "avg_weight_g",
+        "distinct_categories",
+        "distinct_sellers",
+        "purchase_dow",
+        "purchase_hour",
+        "purchase_month",
+        "customer_state_idx",
+        "dominant_seller_state_idx",
+        "category_group_idx"
+    ]
+}

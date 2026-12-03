@@ -7,7 +7,8 @@ Tujuan:
 - Menghindari data leakage.
 - Menyimpan hasil ke data/fact_table_model/.
 """
-
+import json
+from pathlib import Path
 from pyspark.sql import SparkSession, Window
 from pyspark.sql.functions import (
     col, when, lit, coalesce,
@@ -255,6 +256,40 @@ pipeline = Pipeline(
 
 # Fit hanya dengan training reference
 pipeline_model = pipeline.fit(train_reference)
+
+# SAVE PREPROCESSING PIPELINE
+
+print("\n=== SAVE PREPROCESSING PIPELINE ===")
+
+Path("models").mkdir(parents=True, exist_ok=True)
+
+# Simpan fitted StringIndexer dan VectorAssembler
+pipeline_model.write().overwrite().save(
+    "models/feature_pipeline/"
+)
+
+# Simpan metadata kategori dan urutan fitur
+pipeline_metadata = {
+    "top_categories": top_categories,
+    "categorical_columns": cat_cols,
+    "numerical_columns": num_cols,
+    "feature_columns": feature_cols
+}
+
+with open(
+    "models/feature_pipeline_metadata.json",
+    "w",
+    encoding="utf-8"
+) as f:
+    json.dump(
+        pipeline_metadata,
+        f,
+        ensure_ascii=False,
+        indent=4
+    )
+
+print("Pipeline tersimpan di models/feature_pipeline/")
+print("Metadata tersimpan di models/feature_pipeline_metadata.json")
 
 # Transform seluruh data menggunakan pipeline hasil training
 df_model = pipeline_model.transform(df)

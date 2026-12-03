@@ -3,7 +3,8 @@
 A3.4 - Olist Delivery Analysis
 Analisis agregasi untuk dashboard dan pengujian H3.
 """
-
+import shutil
+from pathlib import Path
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import (
     col,
@@ -26,6 +27,24 @@ spark = (
 
 spark.sparkContext.setLogLevel("WARN")
 
+# CLEAN OUTPUT DIRECTORY
+
+def write_aggregate_csv(dataframe, output_path):
+    """
+    Membersihkan folder output lama sebelum menyimpan
+    hasil agregasi terbaru agar tidak ada CSV duplikat.
+    """
+
+    output_dir = Path(output_path)
+
+    if output_dir.exists():
+        shutil.rmtree(output_dir)
+
+    dataframe.write.mode("overwrite").option(
+        "header", True
+    ).csv(str(output_dir))
+
+    print(f"Output berhasil diperbarui: {output_path}")
 
 # 2. LOAD DATA
 
@@ -60,9 +79,7 @@ by_state = (
     .orderBy(col("lateness_rate_pct").desc())
 )
 
-by_state.write.mode("overwrite").option(
-    "header", True
-).csv("data/aggregated/by_state/")
+write_aggregate_csv(by_state, "data/aggregated/by_state/")
 
 by_state.show(10, truncate=False)
 
@@ -86,9 +103,7 @@ by_category = (
     .orderBy(col("lateness_rate_pct").desc())
 )
 
-by_category.write.mode("overwrite").option(
-    "header", True
-).csv("data/aggregated/by_category/")
+write_aggregate_csv(by_category, "data/aggregated/by_category/")
 
 by_category.show(10, truncate=False)
 
@@ -114,9 +129,7 @@ by_month = (
     .orderBy("month")
 )
 
-by_month.write.mode("overwrite").option(
-    "header", True
-).csv("data/aggregated/by_month/")
+write_aggregate_csv(by_month, "data/aggregated/by_month/")
 
 by_month.show(100, truncate=False)
 
@@ -143,9 +156,7 @@ by_late_review = (
     .orderBy("is_late")
 )
 
-by_late_review.write.mode("overwrite").option(
-    "header", True
-).csv("data/aggregated/by_late_review/")
+write_aggregate_csv(by_late_review, "data/aggregated/by_late_review/")
 
 by_late_review.show()
 
@@ -170,9 +181,7 @@ by_seller_state = (
     .orderBy(col("lateness_rate_pct").desc())
 )
 
-by_seller_state.write.mode("overwrite").option(
-    "header", True
-).csv("data/aggregated/by_seller_state/")
+write_aggregate_csv(by_seller_state, "data/aggregated/by_seller_state/")
 
 by_seller_state.show(10, truncate=False)
 
